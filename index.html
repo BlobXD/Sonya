@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Сони · 00:00</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --card: #13151c;
+      --card-hover: #191c26;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5c17b;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #171a24 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.35), transparent),
+        radial-gradient(2px 2px at 140px 90px, rgba(255,255,255,0.22), transparent),
+        radial-gradient(3px 3px at 260px 180px, rgba(229,193,123,0.28), transparent);
+      background-size: 300px 260px;
+      animation: drift 14s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-40px); }
+      to { transform: translateY(40px); }
+    }
+
+    .wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .tag {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #111;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .hidden { display: none; }
+
+    .moments {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .moment {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .moment:hover { background: var(--card-hover); }
+
+    .moment-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .moment-text {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .coupon {
+      margin-top: 14px;
+      border: 1px dashed rgba(229, 193, 123, 0.55);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(229, 193, 123, 0.06);
+    }
+
+    .coupon-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .coupon-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <main class="wrap">
+    <section class="card" id="intro">
+      <div class="tag">00:00 · Новогодний код</div>
+      <h1>Для Сони</h1>
+      <p class="lead">
+        Раз уж ты догадалась навести камеру — держи не бумажную открытку, а маленький ночной архив.
+      </p>
+      <button class="btn" id="openBtn">Открыть</button>
+      <div class="footer">Noir — stan umysłu</div>
+    </section>
+
+    <section class="card hidden" id="content">
+      <div class="tag">С Новым годом</div>
+      <h1>Тот самый год только начался</h1>
+      <p class="lead">
+        Нажми на карточки — там пара вещей, которые реально запомнились.
+      </p>
+
+      <div class="moments">
+        <div class="moment" onclick="toggleNote(this, 'Даже в самом унылом подъезде с тобой нормально, а не как на каторге.')">
+          <div class="moment-title">01 · Наш штаб</div>
+          <div class="moment-text">Нажми, чтобы прочитать</div>
+        </div>
+
+        <div class="moment" onclick="toggleNote(this, 'Первый раз было стрёмно, а потом вообще без вопросов. Зачёт.')">
+          <div class="moment-title">02 · Тот самый вечер</div>
+          <div class="moment-text">Нажми, чтобы прочитать</div>
+        </div>
+
+        <div class="moment" onclick="toggleNote(this, 'Пусть в новом году будет меньше суеты, больше тепла и поводов посмеяться.')">
+          <div class="moment-title">03 · Пожелание без сиропа</div>
+          <div class="moment-text">Нажми, чтобы прочитать</div>
+        </div>
+      </div>
+
+      <div class="coupon">
+        <div class="coupon-label">Купон на один вечер</div>
+        <div class="coupon-value" id="couponText">Нажми, чтобы открыть приз</div>
+        <button class="btn" style="margin-top: 10px;" onclick="revealCoupon()">Открыть купон</button>
+      </div>
+
+      <div class="footer">Сделано специально для тебя</div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('openBtn').addEventListener('click', () => {
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('content').classList.remove('hidden');
+    });
+
+    function toggleNote(el, text) {
+      const target = el.querySelector('.moment-text');
+      target.textContent = text;
+    }
+
+    function revealCoupon() {
+      document.getElementById('couponText').textContent =
+        'Один долгий вечер без спешки, чай/вкусняшки и выбор фильма за тобой.';
+    }
+  </script>
+</body>
+</html>
